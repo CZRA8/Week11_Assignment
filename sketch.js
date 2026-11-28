@@ -16,7 +16,7 @@ function setup() {
 
   // Display initial input image
   // *** change input image here by editing filename
-  inputImg = loadImage("images/input_cat.png", drawImage);
+  inputImg = loadImage("images/input_human.png", drawImage);
 
   // Select output div container - this is where the result appears on the DOM
   outputContainer = select("#output");
@@ -41,23 +41,33 @@ function setup() {
   pixelDensity(1);
 }
 
-// Draw on the canvas when mouse is pressed
+let currentColor = [255, 0, 0]; // Start with red
+
 function draw() {
-  // Follow mouse to create line drawing
   if (mouseIsPressed) {
     strokeWeight(1);
-    stroke(0);
+    stroke(currentColor);
     line(mouseX, mouseY, pmouseX, pmouseY);
   }
 }
 
+function keyPressed() {
+  if (key === ' ') {
+    // Switch red and blue with spacebar
+    if (currentColor[0] === 255) {
+      currentColor = [0, 0, 255]; // Blue
+    } else {
+      currentColor = [255, 0, 0]; // Red
+    }
+  }
+}
 // Draw the input image to the canvas
 function drawImage() {
   image(inputImg, 0, 0, SIZE, SIZE);
 
   // After input image is loaded, initialise a pix2pix method with a pre-trained model
   // *** change model here by editing filename
-  ml5.pix2pix("models/edges2cats_AtoB.pict").ready.then((model) => {
+  ml5.pix2pix("models/humanseg_BtoA.pict").ready.then((model) => {
     // Show 'Model Loaded!' message
     statusMsg.html("Model Loaded!");
 
